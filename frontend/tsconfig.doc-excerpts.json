@@ -1,0 +1,14 @@
+/* Type-checks the verbatim doc excerpts on their own, outside the app build.
+   Run: npm run check:doc-excerpts
+   Errors here are the docs' errors, kept as published. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  },
+  "include": ["src/app/doc-excerpts/**/*.ts"]
+}

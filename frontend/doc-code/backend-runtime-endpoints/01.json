@@ -1,0 +1,9 @@
+{
+  "threadId": "<thread id>",
+  "runId": "<run id>",
+  "joinToken": "<join token>",
+  "realtime": {
+    "clientUrl": "<Intelligence websocket URL>",
+    "topic": "thread:<thread id>"
+  }
+}

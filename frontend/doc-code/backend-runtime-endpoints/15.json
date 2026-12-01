@@ -1,0 +1,11 @@
+{
+  "singleRoute": {
+    "resourceOperations": true,
+    "threadEndpoints": {
+      "list": true,
+      "inspect": true,
+      "mutations": true,
+      "realtimeMetadata": true
+    }
+  }
+}

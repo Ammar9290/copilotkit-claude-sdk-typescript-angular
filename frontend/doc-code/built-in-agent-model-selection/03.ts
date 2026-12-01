@@ -1,0 +1,3 @@
+const agent = new BuiltInAgent({
+  model: "google:gemini-3.8-flash",
+});

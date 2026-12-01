@@ -1,0 +1,29 @@
+# Findings: CopilotKit docs, Claude Agent SDK (TypeScript) + Angular
+
+Open doc defects for https://docs.copilotkit.ai/angular/claude-sdk-typescript (Angular pages), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
+
+Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.90.2 (`@copilotkit/core` 1.90.2), `@ag-ui/client` 1.0.5, `@angular/core` 22.3.0 · `@ag-ui/claude-agent-sdk` 0.0.9, `@anthropic-ai/claude-agent-sdk` 0.3.306, model `claude-sonnet-4-6` (Built-in Agent pages' OpenAI snippets: `openai:gpt-6-luna`) · Node 24.19.0, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
+
+## Dev blockers (seen with `ng serve` and normal use of the page)
+
+### [Render agent state in your app](https://docs.copilotkit.ai/claude-sdk-typescript/shared-state/rendering-in-app)
+**#1 The Angular sidebar links a React-only page.**
+- **Doc:** Shared State → "Render agent state in your app" has no Angular variant; it opens the framework-neutral page, whose frontend code is React (`@copilotkit/react-core/v2` hooks).
+- **Result:** nothing an Angular reader can run. The code is stored verbatim in `frontend/doc-code/shared-state-rendering-in-app/`, not mounted.
+
+### [Pausing the Agent for Input](https://docs.copilotkit.ai/angular/claude-sdk-typescript/human-in-the-loop/useInterrupt) · [Headless Interrupts](https://docs.copilotkit.ai/angular/claude-sdk-typescript/human-in-the-loop/headless)
+**#2 No documented Claude Agent SDK setup emits an interrupt, so both interrupt UIs stay idle.**
+- **Doc:** a typed `injectInterrupt` controller (useInterrupt) and the `interruptController` on `injectAgentStore("ticketing")` (headless) that resolve or cancel a pending backend interrupt.
+- **Result:** both mount and listen, but no AG-UI interrupt ever arrives from the Claude Agent SDK backend, so nothing renders.
+
+### [Governed Action Approval UI](https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/governed-actions)
+**#3 The Angular sidebar links a React-only page whose backend is LangGraph Python.**
+- **Result:** nothing to run with Angular + Claude Agent SDK. Stored verbatim in `frontend/doc-code/human-in-the-loop-governed-actions/`, not mounted.
+
+## Minor notes
+
+- Quickstart: the backend step's `claude-agent-sdk-adapter.ts` excerpt references `buildBackendToolServer`, `normalizeClaudeAgentSdkModel`, `Emit` and `ExecuteTool`, which the page never defines; the agent process is `backend/main.ts`.
+- Frontend Tools: the snippet uses `BackgroundToolArgs` and `resolveGradient` with no imports or definitions; ADDED stand-ins in `frontend/src/app/features/frontend-tools/tool-feature-model.ts`.
+- Tool Call Rendering: the frontend-tool handler fetches `/api/weather`, which the page never defines.
+- Sub-Agents: the page gives prompts and tool schemas but not the supervisor run loop or the Angular helpers (`readDelegations`, `subAgentRendererConfig`, `SubAgentName`); harness-authored versions run the demo.
+- Headless Threads: `select()` only logs the id, as published, so picking a thread does not reopen it.

@@ -1,0 +1,3 @@
+provideCopilotKit({
+  runtimeUrl: "/api/copilotkit",
+});
