@@ -5,7 +5,7 @@
  * The page shows the call bare. The imports, and the function wrapping it so a
  * component can run it from an injection context, are this harness's only
  * additions. The handler fetches `/api/weather`, which the page never defines
- * and this app does not serve — kept as published.
+ * (FINDINGS.md minor note); the harness ADDED a stub for it in src/server.ts. The call is kept as published.
  */
 import { registerFrontendTool } from '@copilotkit/angular';
 import { z } from 'zod';

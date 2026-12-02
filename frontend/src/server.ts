@@ -67,6 +67,19 @@ app.post('/api/doc-sync/run', async (_req, res) => {
   }
 });
 
+// ADDED: Tool Call Rendering's frontend-tool handler fetches `/api/weather?city=`, which the doc never
+// defines (FINDINGS.md minor note). Harness stub so the handler gets weather text, not index.html.
+app.get('/api/weather', (req, res) => {
+  const city = String(req.query['city'] ?? '').trim() || 'Unknown';
+  let h = 0;
+  for (const ch of city.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const conditions = ['Sunny', 'Partly cloudy', 'Cloudy', 'Light rain', 'Windy'];
+  const tempC = 8 + (h % 20);
+  res.type('text/plain').send(
+    `${city}: ${conditions[h % conditions.length]}, ${tempC}°C, humidity ${40 + (h % 45)}%`,
+  );
+});
+
 /**
  * Serve static files from /browser
  */

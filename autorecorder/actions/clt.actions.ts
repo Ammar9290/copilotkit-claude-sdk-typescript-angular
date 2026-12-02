@@ -167,10 +167,18 @@ export const runThreadsDrawerAction: PageActionHandler = async (page, config, _r
 };
 
 /** Headless Threads: the injectThreads list shows the conversation. */
+// CHANGED: the Headless Threads demo mounts only the doc's <app-thread-list> (no chat), so there is no input
+// to prompt. Chat on agent "support" in the Threads Drawer demo (same agent), then come back and check the list.
 export const runHeadlessThreadsAction: PageActionHandler = async (page, config, _root, ctx) => {
-  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  const listUrl = page.url();
+  const chatUrl = new URL('/prebuilt-components/copilot-threads-drawer/demo', listUrl).toString();
+  await page.goto(chatUrl, { waitUntil: 'load' }).catch(() => {});
+  await sleep(3000);
+  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 60000 });
   await settle(page, msgCount, ctx);
   await sleep(3000);
+  await page.goto(listUrl, { waitUntil: 'load' }).catch(() => {});
+  await page.locator('app-thread-list button').nth(1).waitFor({ state: 'visible', timeout: 30000 }).catch(() => {});
   const list = page.locator('app-thread-list').first();
   await glideTo(page, list, 2500);
   const hasThread = (await list.locator('button').count()) > 1;

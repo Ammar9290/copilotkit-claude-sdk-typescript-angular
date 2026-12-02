@@ -114,7 +114,7 @@ export const PAGES = definePages([
     extraTabs: [],
     prompt: "Hi! Remember that my favorite fruit is mango. Reply in one sentence.",
     waitAfterPromptMs: 3000,
-    timeouts: NORMAL,
+    timeouts: SLOW, // CHANGED: more time (chat on the drawer demo, then reload the list)
   },
   {
     id: 'frontend-tools',

@@ -24,6 +24,6 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.90.2 (`@copilotkit/c
 
 - Quickstart: the backend step's `claude-agent-sdk-adapter.ts` excerpt references `buildBackendToolServer`, `normalizeClaudeAgentSdkModel`, `Emit` and `ExecuteTool`, which the page never defines; the agent process is `backend/main.ts`.
 - Frontend Tools: the snippet uses `BackgroundToolArgs` and `resolveGradient` with no imports or definitions; ADDED stand-ins in `frontend/src/app/features/frontend-tools/tool-feature-model.ts`.
-- Tool Call Rendering: the frontend-tool handler fetches `/api/weather`, which the page never defines.
+- Tool Call Rendering: the frontend-tool handler fetches `/api/weather?city=`, which the page never defines; ADDED a harness stub endpoint in `frontend/src/server.ts` (the Angular SSR server `ng serve` routes through) returning plain weather text.
 - Sub-Agents: the page gives prompts and tool schemas but not the supervisor run loop or the Angular helpers (`readDelegations`, `subAgentRendererConfig`, `SubAgentName`); harness-authored versions run the demo.
 - Headless Threads: `select()` only logs the id, as published, so picking a thread does not reopen it.
