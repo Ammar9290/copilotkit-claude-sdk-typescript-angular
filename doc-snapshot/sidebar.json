@@ -1,6 +1,6 @@
 {
  "root": "angular/claude-sdk-typescript",
- "savedAt": "2026-12-02",
+ "savedAt": "2026-12-07",
  "pages": [
   {
    "url": "/angular/claude-sdk-typescript",
@@ -98,6 +98,16 @@
    "group": "Generative UI > Controlled"
   },
   {
+   "url": "/angular/claude-sdk-typescript/shared-state",
+   "name": "Shared State",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/angular/claude-sdk-typescript/shared-state/agent-readonly",
+   "name": "Agent Read-Only Context",
+   "group": "Interactivity > Shared state"
+  },
+  {
    "url": "/angular/claude-sdk-typescript/human-in-the-loop",
    "name": "HITL Overview",
    "group": "Interactivity > Human-in-the-loop"
@@ -111,16 +121,6 @@
    "url": "/angular/claude-sdk-typescript/human-in-the-loop/headless",
    "name": "Headless Interrupts",
    "group": "Interactivity > Human-in-the-loop"
-  },
-  {
-   "url": "/angular/claude-sdk-typescript/shared-state",
-   "name": "Shared State",
-   "group": "Interactivity > Shared state"
-  },
-  {
-   "url": "/angular/claude-sdk-typescript/shared-state/agent-readonly",
-   "name": "Agent Read-Only Context",
-   "group": "Interactivity > Shared state"
   },
   {
    "url": "/angular/claude-sdk-typescript/backend/copilot-runtime",
