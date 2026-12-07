@@ -20,6 +20,10 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.90.2 (`@copilotkit/c
 **#3 The Angular sidebar links a React-only page whose backend is LangGraph Python.**
 - **Result:** nothing to run with Angular + Claude Agent SDK. Stored verbatim in `frontend/doc-code/human-in-the-loop-governed-actions/`, not mounted.
 
+### [Sub-Agents](https://docs.copilotkit.ai/angular/claude-sdk-typescript/multi-agent/subagents)
+**#4 No delegation is logged: the supervisor never runs a sub-agent.**
+- **Result:** CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit); previously ✅ (new break, confirmed by two probe runs).
+
 ## Minor notes
 
 - Quickstart: the backend step's `claude-agent-sdk-adapter.ts` excerpt references `buildBackendToolServer`, `normalizeClaudeAgentSdkModel`, `Emit` and `ExecuteTool`, which the page never defines; the agent process is `backend/main.ts`.
