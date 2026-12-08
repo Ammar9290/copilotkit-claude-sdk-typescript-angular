@@ -353,3 +353,58 @@ export const runSubagentsPageAction: PageActionHandler = async (page, config, _r
   if (got && n < 3) ctx.warn(`Only ${n} delegation(s) logged (expected research, writing, critique).`);
   finish(ctx, got ? undefined : 'No delegation was logged: the supervisor never ran a sub-agent.');
 };
+
+// ---------------------------------------------------------------------------------------------
+// ADDED (2026-12-08): Components and surfaces sub-pages (frontend-genui/, :4361/<sub>)
+// ---------------------------------------------------------------------------------------------
+
+/** Where each sub-page's generated UI must appear. */
+const GENUI_TARGET: Record<string, { selector: string; what: string }> = {
+  'generative-ui-components-surfaces': {
+    selector: 'copilot-generative-ui-surface[id="featured"] [data-generative-ui-root]',
+    what: 'a surface in the page\'s "featured" target',
+  },
+  'generative-ui-components-state-and-actions': {
+    selector: '[data-generative-ui-root] button:has-text("Add to cart")',
+    what: 'a ProductCard with its "Add to cart" button',
+  },
+};
+
+/**
+ * The sub-pages run on the Intelligence-backed runtime (:8540): its run POST answers at once and the
+ * events come over the realtime socket, so the run looks ended before the long render_ui call has
+ * streamed. The reply wait gets the page's longer quiet window, then the page's UI must appear.
+ */
+export const runGenUiSubPageAction: PageActionHandler = async (page, config, _root, ctx) => {
+  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
+  try {
+    await waitForAgentResponseCompletion(page, config.waitAfterPromptMs ?? 3000, msgCount, undefined, {
+      startTimeoutMs: ctx.timeouts.replyStartMs,
+      streamTimeoutMs: ctx.timeouts.replyStreamMs,
+      quietMs: ctx.timeouts.runQuietMs,
+    });
+  } catch (e) {
+    ctx.warn(`Reply wait: ${String(e).slice(0, 200)}`);
+  }
+  const target = GENUI_TARGET[config.id] ?? { selector: '[data-generative-ui-root]', what: 'a generative-UI surface' };
+  const ui = page.locator(target.selector).last();
+  const shown = await ui.waitFor({ state: 'visible', timeout: 60_000 }).then(() => true, () => false);
+  if (!shown) {
+    const errors = await page.locator('[data-generative-ui-error]').allInnerTexts().catch(() => []);
+    finish(ctx, `No ${target.what} rendered.${errors.length ? ` Surface errors: ${errors.join(' | ').slice(0, 300)}` : ''}`);
+    return;
+  }
+  await glideTo(page, ui).catch(() => undefined);
+  await sleep(1500);
+  if (config.id === 'generative-ui-components-state-and-actions') {
+    // The page's promise: the card's button runs the app's addToCart, and the bound inCart follows the cart.
+    await glideClick(page, ui).catch(async () => ui.click({ force: true }));
+    const added = await page
+      .locator('[data-testid="cart"]')
+      .filter({ hasText: '× 1' })
+      .waitFor({ state: 'visible', timeout: 10_000 })
+      .then(() => true, () => false);
+    await sleep(1500);
+    finish(ctx, added ? undefined : 'Clicking "Add to cart" did not add the product to the cart (addToCart never ran).');
+  }
+};

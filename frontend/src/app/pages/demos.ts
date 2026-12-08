@@ -292,6 +292,21 @@ class GenUiComponentsDemo {
   }
 }
 
+// ADDED (2026-12-08): the Components and surfaces sub-pages run in frontend-genui/ too, one path each
+// (http://localhost:4361/<sub>). This host only forwards there, from the current URL.
+@Component({
+  selector: 'app-genui-subpage-demo',
+  template: `<p class="p-4">This demo runs in <code>frontend-genui/</code> (:4361).</p>`,
+})
+class GenUiSubPageDemo {
+  constructor() {
+    if (typeof window !== 'undefined') {
+      const sub = window.location.pathname.replace(/^\/generative-ui\/components\//, '').replace(/\/demo\/?$/, '');
+      window.location.replace(`http://localhost:4361/${sub}`);
+    }
+  }
+}
+
 /** Doc route path → the host its `/demo` route mounts. */
 export const DEMOS: Record<string, Type<unknown>> = {
   '/quickstart': QuickstartDemo,
@@ -304,6 +319,14 @@ export const DEMOS: Record<string, Type<unknown>> = {
   '/generative-ui/tool-based': ComponentsAsToolsDemo,
   '/generative-ui/tool-rendering': ToolRenderingDemo,
   '/generative-ui/components': GenUiComponentsDemo, // ADDED (2026-12-08)
+  '/generative-ui/components/surfaces': GenUiSubPageDemo, // ADDED (2026-12-08)
+  '/generative-ui/components/catalogs': GenUiSubPageDemo, // ADDED (2026-12-08)
+  '/generative-ui/components/standard-catalog': GenUiSubPageDemo, // ADDED (2026-12-08)
+  '/generative-ui/components/state-and-actions': GenUiSubPageDemo, // ADDED (2026-12-08)
+  '/generative-ui/components/theming': GenUiSubPageDemo, // ADDED (2026-12-08)
+  '/generative-ui/components/transports': GenUiSubPageDemo, // ADDED (2026-12-08)
+  '/generative-ui/components/markdown-mode': GenUiSubPageDemo, // ADDED (2026-12-08)
+  '/generative-ui/components/from-a2ui': GenUiSubPageDemo, // ADDED (2026-12-08)
   '/shared-state': SharedStateDemo,
   '/shared-state/agent-readonly': AgentReadonlyDemo,
   '/human-in-the-loop': HitlDemo,

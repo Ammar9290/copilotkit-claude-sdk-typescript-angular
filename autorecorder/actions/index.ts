@@ -22,10 +22,19 @@ import {
   runThreadsDrawerAction,
   runToolBasedAction,
   runToolRenderingAction,
+  runGenUiSubPageAction,
 } from './clt.actions';
 
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
 export const ACTION_MAP: Record<string, PageActionHandler> = {
+  'generative-ui-components-surfaces': runGenUiSubPageAction, // ADDED (2026-12-08)
+  'generative-ui-components-catalogs': runGenUiSubPageAction, // ADDED (2026-12-08)
+  'generative-ui-components-standard-catalog': runGenUiSubPageAction, // ADDED (2026-12-08)
+  'generative-ui-components-state-and-actions': runGenUiSubPageAction, // ADDED (2026-12-08)
+  'generative-ui-components-theming': runGenUiSubPageAction, // ADDED (2026-12-08)
+  'generative-ui-components-transports': runGenUiSubPageAction, // ADDED (2026-12-08)
+  'generative-ui-components-markdown-mode': runGenUiSubPageAction, // ADDED (2026-12-08)
+  'generative-ui-components-from-a2ui': runGenUiSubPageAction, // ADDED (2026-12-08)
   'prebuilt-components': runPrebuiltAction,
   'clf-css': runCssAction,
   'clf-slots': runSlotsAction,

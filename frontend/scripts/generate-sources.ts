@@ -27,6 +27,7 @@ const TARGETS = [
   // ADDED (2026-12-08): Components and surfaces lives in its own app.
   '../frontend-genui/server.ts',
   '../frontend-genui/src',
+  '../frontend-genui/doc-excerpts', // ADDED (2026-12-08): sub-page snippets kept out of the build
 ];
 
 const EXTENSIONS = ['.ts', '.tsx', '.html', '.css', '.py', '.sh', '.json', '.txt'];

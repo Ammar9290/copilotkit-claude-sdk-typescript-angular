@@ -248,6 +248,121 @@ export const DOC_PAGES: Record<string, DocPageContent> = {
     ],
   },
 
+  // ADDED (2026-12-08): the Components and surfaces sub-pages (React docs pages, Angular tab), built in
+  // frontend-genui/src/pages/<sub>/ on the repo's own runtime (:8540, Claude `default` agent).
+  '/generative-ui/components/surfaces': {
+    tryIt: `Send "Show me cheap running shoes". <strong>Pass:</strong> the dashed fallback row under Featured is
+      replaced by a ProductGrid of ProductCards in the <code>featured</code> target.`,
+    sections: [
+      {
+        heading: 'Add a page target',
+        body: `<code>ProductRow</code>, <code>Product</code> and the shop data are never shown on the page (ADDED).`,
+        sources: [
+          { path: '../frontend-genui/src/pages/surfaces/featured-products.component.ts' },
+          { path: '../frontend-genui/src/pages/surfaces/product-row.component.ts' },
+        ],
+      },
+      {
+        heading: 'Limit the components · Scroll to the surface',
+        body: `The limit is on the <code>featured</code> target above (the one-line variant has the same id, so it is not mounted twice). <code>sidebar-notes</code> and the scroll-margin CSS are in the root component.`,
+        sources: [{ path: '../frontend-genui/src/pages/surfaces/main.ts' }],
+      },
+      { heading: 'One target for each item', sources: [{ path: '../frontend-genui/src/pages/surfaces/product-page.component.ts' }] },
+      {
+        heading: 'When a component fails',
+        body: `<code>MyFallback</code> is described, never shown (ADDED).`,
+        sources: [
+          { path: '../frontend-genui/src/pages/surfaces/app.config.ts' },
+          { path: '../frontend-genui/src/pages/surfaces/my-fallback.component.ts' },
+        ],
+      },
+    ],
+  },
+  '/generative-ui/components/catalogs': {
+    tryIt: `Send "Show me the three cheapest running shoes as product cards in a grid." <strong>Pass:</strong> a ProductGrid of ProductCards renders in the chat.`,
+    sections: [
+      {
+        heading: 'Create a catalog',
+        sources: [
+          { path: '../frontend-genui/src/pages/catalogs/shop-ui.ts' },
+          { path: '../frontend-genui/src/pages/catalogs/app.config.ts' },
+        ],
+      },
+      { heading: 'Type your components', body: 'Shows a type error on purpose, so it is kept out of the build.', sources: [{ path: '../frontend-genui/doc-excerpts/catalogs-typed-inputs.ts', note: 'verbatim · not mounted' }] },
+      {
+        heading: 'Combine catalogs · Export the catalog',
+        body: `<code>cartUI</code> and <code>Hero</code> are never defined (ADDED); the export is shown on the demo page (no <code>fs</code> in the browser).`,
+        sources: [{ path: '../frontend-genui/src/pages/catalogs/app-ui.ts' }],
+      },
+    ],
+  },
+  '/generative-ui/components/standard-catalog': {
+    tryIt: `Send "Compare the Starter, Team, and Enterprise plans in a table". <strong>Pass:</strong> a standard Table renders in the chat. <code>:4361/standard-catalog/custom</code> runs appUI (extend, omit, Card override).`,
+    sections: [
+      { heading: 'Use it as it is', sources: [{ path: '../frontend-genui/src/pages/standard-catalog/app.config.ts' }] },
+      { heading: 'Add your own components · Drop components · Replace a component', sources: [{ path: '../frontend-genui/src/pages/standard-catalog/app-ui.ts' }] },
+    ],
+  },
+  '/generative-ui/components/state-and-actions': {
+    tryIt: `Send "Show a ProductCard for the Trail Runner (productId p-trail) so I can add it to my cart." <strong>Pass:</strong> the card shows "In cart: 0" and an Add to cart button; clicking it adds the shoe to the cart panel and the card's count goes up.`,
+    sections: [
+      {
+        heading: 'Show live app state · Run your code on a click · Keep what the user types',
+        body: `The page's two <code>shopUI</code> versions and the <code>CheckoutForm</code> entry are merged into one catalog; <code>CartStore</code> is never shown (ADDED).`,
+        sources: [
+          { path: '../frontend-genui/src/pages/state-and-actions/shop-ui.ts' },
+          { path: '../frontend-genui/src/pages/state-and-actions/product-card.component.ts' },
+          { path: '../frontend-genui/src/pages/state-and-actions/cart-state.component.ts' },
+          { path: '../frontend-genui/src/pages/state-and-actions/cart-actions.component.ts' },
+          { path: '../frontend-genui/src/pages/state-and-actions/checkout-form.component.ts' },
+          { path: '../frontend-genui/src/pages/state-and-actions/cart.store.ts' },
+        ],
+      },
+    ],
+  },
+  '/generative-ui/components/theming': {
+    tryIt: `Send "Show a card with a title, a short description and a primary button labelled Upgrade." <strong>Pass:</strong> the button uses the amber accent (#d97706) and the 10px radius.`,
+    sections: [
+      { heading: 'Theme', sources: [{ path: '../frontend-genui/src/pages/theming/app.config.ts' }, { path: '../frontend-genui/src/pages/theming/theme.ts' }] },
+      { heading: 'Dark mode', sources: [{ path: '../frontend-genui/src/index.html' }] },
+    ],
+  },
+  '/generative-ui/components/transports': {
+    tryIt: `Send "Compare the Starter, Team, and Enterprise plans in a table". <strong>Pass:</strong> a Table renders (tool transport). <code>:4361/transports/markdown</code> and <code>/transports/agent-ids</code> run the other two snippets.`,
+    sections: [
+      {
+        heading: 'Tool transport · Markdown transport · Only some agents',
+        body: `The runtime snippet (<code>generativeUI: true</code>) is not set on the repo's runtime: left out is the documented default.`,
+        sources: [
+          { path: '../frontend-genui/src/pages/transports/app.config.ts' },
+          { path: '../frontend-genui/src/pages/transports/app.config.markdown.ts' },
+          { path: '../frontend-genui/src/pages/transports/app.config.agent-ids.ts' },
+        ],
+      },
+    ],
+  },
+  '/generative-ui/components/markdown-mode': {
+    tryIt: `Send "Give me an estimate I can play with: a slider for seats (1 to 50) and the monthly price at $29 per seat." <strong>Pass:</strong> the reply's a2ui block renders as a live surface with a slider.`,
+    sections: [
+      { heading: 'Turn it on', sources: [{ path: '../frontend-genui/src/pages/markdown-mode/app.config.ts' }] },
+      { heading: 'Build your own prompt', sources: [{ path: '../frontend-genui/src/pages/markdown-mode/app.config.own-prompt.ts' }] },
+    ],
+  },
+  '/generative-ui/components/from-a2ui': {
+    tryIt: `Send "Show my flight from SFO (San Francisco) to JFK (New York): an Airport, an Arrow and another Airport in a Row." <strong>Pass:</strong> two Airport components with an Arrow render.`,
+    sections: [
+      { heading: 'Before', sources: [{ path: '../frontend-genui/doc-excerpts/from-a2ui-before.ts', note: 'verbatim · not mounted' }] },
+      {
+        heading: 'After',
+        body: `The renderers <code>Airport</code> and <code>Arrow</code> are never shown (ADDED).`,
+        sources: [
+          { path: '../frontend-genui/src/pages/from-a2ui/app-ui.ts' },
+          { path: '../frontend-genui/src/pages/from-a2ui/app.config.ts' },
+        ],
+      },
+    ],
+  },
+
   '/shared-state': {
     tryIt: `Click <strong>Mark high priority</strong>, then ask the agent for the current priority.
       <strong>Pass:</strong> it answers "high".`,

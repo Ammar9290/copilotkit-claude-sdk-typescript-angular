@@ -352,6 +352,102 @@
       "status": "ok",
       "age": 0,
       "date": "Tue, 08 Dec 2026 07:30:00 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/components/surfaces": {
+      "file": "claude-sdk-typescript__generative-ui__components__surfaces.md",
+      "sha256": "1ac08586c85444c887a1922a2a3ceb191d4c9892336500965b5d1ff57f7eb76a",
+      "bytes": 21468,
+      "lines": 426,
+      "routes": [
+        "/generative-ui/components/surfaces"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 14:00:00 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/components/catalogs": {
+      "file": "claude-sdk-typescript__generative-ui__components__catalogs.md",
+      "sha256": "ece071160b72cb66c7a495b037f469d7d8ba18060d4b0ae9371d031de05ca7f2",
+      "bytes": 26295,
+      "lines": 564,
+      "routes": [
+        "/generative-ui/components/catalogs"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 14:00:00 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/components/standard-catalog": {
+      "file": "claude-sdk-typescript__generative-ui__components__standard-catalog.md",
+      "sha256": "3b7c47341a1829ae0f6f0ec513ba8993fd900ac4c3a774d85f639f179caed92f",
+      "bytes": 16869,
+      "lines": 234,
+      "routes": [
+        "/generative-ui/components/standard-catalog"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 14:00:00 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/components/state-and-actions": {
+      "file": "claude-sdk-typescript__generative-ui__components__state-and-actions.md",
+      "sha256": "8020758db8c372c69e37b9b89a435a6e8fad40860e07c1111f6a228826eedb55",
+      "bytes": 22635,
+      "lines": 565,
+      "routes": [
+        "/generative-ui/components/state-and-actions"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 14:00:00 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/components/theming": {
+      "file": "claude-sdk-typescript__generative-ui__components__theming.md",
+      "sha256": "bf806cd75bfb30551264d6f541172de7e6dd295ac95b40a183a335c769ade602",
+      "bytes": 6896,
+      "lines": 202,
+      "routes": [
+        "/generative-ui/components/theming"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 14:00:00 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/components/transports": {
+      "file": "claude-sdk-typescript__generative-ui__components__transports.md",
+      "sha256": "669cec765b06da2424c9168d91ac7ac3a6f935afd42c3e49f3b8c0d85de2aca9",
+      "bytes": 5380,
+      "lines": 140,
+      "routes": [
+        "/generative-ui/components/transports"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 14:00:00 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/components/markdown-mode": {
+      "file": "claude-sdk-typescript__generative-ui__components__markdown-mode.md",
+      "sha256": "f9b6f5a4d52e4a9f7bfae781b62a8b9580729450759598b6e2e64c906b66db88",
+      "bytes": 8913,
+      "lines": 187,
+      "routes": [
+        "/generative-ui/components/markdown-mode"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 14:00:00 GMT"
+    },
+    "/claude-sdk-typescript/generative-ui/components/from-a2ui": {
+      "file": "claude-sdk-typescript__generative-ui__components__from-a2ui.md",
+      "sha256": "b7d0a4202a346a50364d4f6f6b8be9ce933492b5199907d4430eac69e286826e",
+      "bytes": 16763,
+      "lines": 277,
+      "routes": [
+        "/generative-ui/components/from-a2ui"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 14:00:00 GMT"
     }
   },
   "sitemap": {

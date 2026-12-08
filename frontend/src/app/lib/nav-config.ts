@@ -215,6 +215,102 @@ export const NAV: NavGroup[] = [
         statusNote:
           'Runs in its own Angular app, frontend-genui/ (:4361); the demo route forwards there. The page’s server.ts (:8542) crashes on start in an Angular app (ESM-only @tanstack/ai), and run as ESM every run fails with "chat() needs a threadId" (FINDINGS.md #5).',
       },
+      {
+        // ADDED (2026-12-08, owner's request): Components and surfaces sub-page, React docs page with an Angular
+        // tab; built in frontend-genui/ (:4361, path /surfaces) on the repo's own runtime (:8540, Claude `default`).
+        path: '/generative-ui/components/surfaces',
+        hasDemo: true,
+        title: 'Surfaces',
+        docPath: `${REACT_ONLY_DOC}/generative-ui/components/surfaces`,
+        summary:
+          'A shop page with copilot-generative-ui-surface targets: featured (scoped to ProductGrid/ProductCard, fallback row), one recommendations-<id> per product, sidebar-notes with autoScroll off; the error-boundary config on provideGenerativeUI.',
+        status: 'partial',
+        statusNote: 'Runs in frontend-genui/ (:4361/surfaces); the demo route forwards there. Status: assignment.json.',
+      },
+      {
+        // ADDED (2026-12-08, owner's request): Components and surfaces sub-page, React docs page with an Angular
+        // tab; built in frontend-genui/ (:4361, path /catalogs) on the repo's own runtime (:8540, Claude `default`).
+        path: '/generative-ui/components/catalogs',
+        hasDemo: true,
+        title: 'Catalogs',
+        docPath: `${REACT_ONLY_DOC}/generative-ui/components/catalogs`,
+        summary:
+          'createGenerativeUI shopUI (ProductGrid with a GenerativeUIChildren slot, ProductCard) in the root providers; appUI extends [standardUI, cartUI] and its exportA2UICatalog JSON.',
+        status: 'partial',
+        statusNote: 'Runs in frontend-genui/ (:4361/catalogs); the demo route forwards there. Status: assignment.json.',
+      },
+      {
+        // ADDED (2026-12-08, owner's request): Components and surfaces sub-page, React docs page with an Angular
+        // tab; built in frontend-genui/ (:4361, path /standard-catalog) on the repo's own runtime (:8540, Claude `default`).
+        path: '/generative-ui/components/standard-catalog',
+        hasDemo: true,
+        title: 'Standard catalog',
+        docPath: `${REACT_ONLY_DOC}/generative-ui/components/standard-catalog`,
+        summary:
+          'provideGenerativeUI({ ui: standardUI }) with the chart/icons/map providers; /standard-catalog/custom runs appUI (extends + omit + Card override).',
+        status: 'partial',
+        statusNote: 'Runs in frontend-genui/ (:4361/standard-catalog); the demo route forwards there. Status: assignment.json.',
+      },
+      {
+        // ADDED (2026-12-08, owner's request): Components and surfaces sub-page, React docs page with an Angular
+        // tab; built in frontend-genui/ (:4361, path /state-and-actions) on the repo's own runtime (:8540, Claude `default`).
+        path: '/generative-ui/components/state-and-actions',
+        hasDemo: true,
+        title: 'State and actions',
+        docPath: `${REACT_ONLY_DOC}/generative-ui/components/state-and-actions`,
+        summary:
+          'shopUI with state + bind (inCart), an addToCart function behind onAddToCart, a writable CheckoutForm; connectGenerativeUIState / registerGenerativeUIFunction on a CartStore.',
+        status: 'partial',
+        statusNote: 'Runs in frontend-genui/ (:4361/state-and-actions); the demo route forwards there. Status: assignment.json.',
+      },
+      {
+        // ADDED (2026-12-08, owner's request): Components and surfaces sub-page, React docs page with an Angular
+        // tab; built in frontend-genui/ (:4361, path /theming) on the repo's own runtime (:8540, Claude `default`).
+        path: '/generative-ui/components/theming',
+        hasDemo: true,
+        title: 'Theming',
+        docPath: `${REACT_ONLY_DOC}/generative-ui/components/theming`,
+        summary:
+          'provideGenerativeUI({ ui: standardUI, theme }) with the accent, font and radius variables; the dark-mode script in src/index.html.',
+        status: 'partial',
+        statusNote: 'Runs in frontend-genui/ (:4361/theming); the demo route forwards there. Status: assignment.json.',
+      },
+      {
+        // ADDED (2026-12-08, owner's request): Components and surfaces sub-page, React docs page with an Angular
+        // tab; built in frontend-genui/ (:4361, path /transports) on the repo's own runtime (:8540, Claude `default`).
+        path: '/generative-ui/components/transports',
+        hasDemo: true,
+        title: 'Transports',
+        docPath: `${REACT_ONLY_DOC}/generative-ui/components/transports`,
+        summary:
+          'Tool transport (default), markdown transport (/transports/markdown) and agentIds ["shop"] (/transports/agent-ids), one root config each.',
+        status: 'partial',
+        statusNote: 'Runs in frontend-genui/ (:4361/transports); the demo route forwards there. Status: assignment.json.',
+      },
+      {
+        // ADDED (2026-12-08, owner's request): Components and surfaces sub-page, React docs page with an Angular
+        // tab; built in frontend-genui/ (:4361, path /markdown-mode) on the repo's own runtime (:8540, Claude `default`).
+        path: '/generative-ui/components/markdown-mode',
+        hasDemo: true,
+        title: 'Markdown mode',
+        docPath: `${REACT_ONLY_DOC}/generative-ui/components/markdown-mode`,
+        summary:
+          'provideGenerativeUI({ ui: standardUI, transport: "markdown" }): the agent writes a2ui code blocks in its reply; /markdown-mode/own-prompt sets sendContext: false.',
+        status: 'partial',
+        statusNote: 'Runs in frontend-genui/ (:4361/markdown-mode); the demo route forwards there. Status: assignment.json.',
+      },
+      {
+        // ADDED (2026-12-08, owner's request): Components and surfaces sub-page, React docs page with an Angular
+        // tab; built in frontend-genui/ (:4361, path /from-a2ui) on the repo's own runtime (:8540, Claude `default`).
+        path: '/generative-ui/components/from-a2ui',
+        hasDemo: true,
+        title: 'Adopt from A2UI',
+        docPath: `${REACT_ONLY_DOC}/generative-ui/components/from-a2ui`,
+        summary:
+          'The "After" setup: provideGenerativeUI({ ui: appUI }), appUI extends standardUI with Airport and Arrow; the "Before" a2ui catalog is kept verbatim, not mounted.',
+        status: 'partial',
+        statusNote: 'Runs in frontend-genui/ (:4361/from-a2ui); the demo route forwards there. Status: assignment.json.',
+      },
     ],
   },
   {
