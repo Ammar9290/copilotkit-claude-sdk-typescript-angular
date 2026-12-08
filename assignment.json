@@ -469,11 +469,14 @@
       "child": true,
       "docPath": "https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [
+        6
+      ],
       "notes": [
         "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components/surfaces (React sidebar) carries Angular tab code; built from that tab.",
-        "Local probe 2/2 pass (2026-12-08; 4 of 6 runs overall: in the other two the agent drew the grid in the chat, not the #featured target), on this repo's runtime (:8540, Quickstart Claude agent)."
+        "Local probe 2/2 pass (2026-12-08; 4 of 6 runs overall: in the other two the agent drew the grid in the chat, not the #featured target), on this repo's runtime (:8540, Quickstart Claude agent).",
+        "Issue: the agent replies that it shows the shoes, but no surface renders in the featured target (CI probe 2/2 fail, 2026-12-08; FINDINGS #6)."
       ],
       "probed": true,
       "links": []
