@@ -20,8 +20,10 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 
 - Ports (never 3000 / 8000):
   - **4360**: frontend (ng serve)
+  - **4361**: ng serve for frontend-genui/ (Components and surfaces page only (React-sidebar page, Angular tab, own app); provideGenerativeUI is root-only)
   - **8540**: Copilot Runtime (frontend/server.ts): /api/copilotkit (Claude agent, Intelligence) and /api/copilotkit-builtin (Built-in Agent pages)
   - **8541**: Claude Agent SDK agent (backend/main.ts, Express, AG-UI over SSE)
+  - **8542**: Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI
 - Keys: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
 - Angular has no server route, so the Copilot Runtime is its own Node process (`frontend/server.ts`, 8540); it binds the Claude Agent SDK backend (8541) with `HttpAgent`.
 - Doc ports 8200/8000 are overridden with their own `PORT` / `AGENT_PORT` + `CLAUDE_AGENT_URL`; the app's hardcoded `runtimeUrl` is `CHANGED:` to 8540.
