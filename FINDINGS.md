@@ -32,6 +32,7 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/c
 
 ## Minor notes
 
+- [Components and surfaces](https://docs.copilotkit.ai/claude-sdk-typescript/generative-ui/components) (#5): the optional `npm install chart.js maplibre-gl lucide` installs lucide 1.x, but `@copilotkit/angular` 0.7.0 wants the peer `lucide@^0.525.0`; every later `npm install` / `npm ci` stops on ERESOLVE (harness: `frontend-genui/.npmrc` legacy-peer-deps).
 - Quickstart: the backend step's `claude-agent-sdk-adapter.ts` excerpt references `buildBackendToolServer`, `normalizeClaudeAgentSdkModel`, `Emit` and `ExecuteTool`, which the page never defines; the agent process is `backend/main.ts`.
 - Frontend Tools: the snippet uses `BackgroundToolArgs` and `resolveGradient` with no imports or definitions; ADDED stand-ins in `frontend/src/app/features/frontend-tools/tool-feature-model.ts`.
 - Tool Call Rendering: the frontend-tool handler fetches `/api/weather?city=`, which the page never defines; ADDED a harness stub endpoint in `frontend/src/server.ts` (the Angular SSR server `ng serve` routes through) returning plain weather text.
