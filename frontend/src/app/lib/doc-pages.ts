@@ -226,6 +226,28 @@ export const DOC_PAGES: Record<string, DocPageContent> = {
     ],
   },
 
+  // ADDED (2026-12-08): the React docs page's Angular tab, built in frontend-genui/.
+  '/generative-ui/components': {
+    tryIt: `Send "Compare the Starter, Team, and Enterprise plans in a table".
+      <strong>Pass:</strong> a table component (not markdown) renders in the chat.`,
+    sections: [
+      {
+        heading: 'Add the runtime and an agent',
+        body: `The page's <code>server.ts</code>: a BuiltInAgent in factory mode on TanStack AI (<code>gpt-6-luna</code>), on :8542.`,
+        sources: [{ path: '../frontend-genui/server.ts' }],
+      },
+      {
+        heading: 'Turn on generative UI',
+        body: `Runs as its own Angular app (<code>frontend-genui/</code>, :4361): <code>provideGenerativeUI</code> must be in the root providers.`,
+        sources: [
+          { path: '../frontend-genui/src/app/app.config.ts' },
+          { path: '../frontend-genui/src/styles.css' },
+          { path: '../frontend-genui/src/app/app.ts' },
+        ],
+      },
+    ],
+  },
+
   '/shared-state': {
     tryIt: `Click <strong>Mark high priority</strong>, then ask the agent for the current priority.
       <strong>Pass:</strong> it answers "high".`,

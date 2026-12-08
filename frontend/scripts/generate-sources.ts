@@ -24,6 +24,9 @@ const TARGETS = [
   '../backend/main.ts',
   '../backend/claude-agent-sdk-adapter.ts',
   '../backend/src',
+  // ADDED (2026-12-08): Components and surfaces lives in its own app.
+  '../frontend-genui/server.ts',
+  '../frontend-genui/src',
 ];
 
 const EXTENSIONS = ['.ts', '.tsx', '.html', '.css', '.py', '.sh', '.json', '.txt'];

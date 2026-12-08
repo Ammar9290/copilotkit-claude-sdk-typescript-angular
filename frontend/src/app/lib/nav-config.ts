@@ -201,6 +201,20 @@ export const NAV: NavGroup[] = [
         statusNote:
           'The frontend-tool handler fetches /api/weather, which the page never defines. The render-only path renders the backend’s getWeather call, whose argument is location, not city.',
       },
+      {
+        // ADDED (2026-12-08, owner's request): the React docs page carries an Angular tab; built from it
+        // in its own app, frontend-genui/ (ng serve :4361, runtime :8542), since provideGenerativeUI must
+        // sit in the ROOT providers and would otherwise change every other page.
+        path: '/generative-ui/components',
+        hasDemo: true,
+        title: 'Components and surfaces',
+        docPath: `${REACT_ONLY_DOC}/generative-ui/components`,
+        summary:
+          'provideGenerativeUI({ ui: standardUI }) in the root providers, a copilot-chat, and the page’s own BuiltInAgent runtime (TanStack AI, gpt-6-luna).',
+        status: 'broken',
+        statusNote:
+          'Runs in its own Angular app, frontend-genui/ (:4361); the demo route forwards there. The page’s server.ts (:8542) crashes on start in an Angular app (ESM-only @tanstack/ai), and run as ESM every run fails with "chat() needs a threadId" (FINDINGS.md #5).',
+      },
     ],
   },
   {

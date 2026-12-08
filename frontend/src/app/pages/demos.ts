@@ -279,6 +279,19 @@ class AdvancedConfigurationDemo {
   protected readonly agents = ADVANCED_CONFIGURATION_AGENTS;
 }
 
+// ADDED (2026-12-08): Components and surfaces runs in its own app, frontend-genui/ (ng serve :4361):
+// the page puts provideGenerativeUI in the ROOT providers, which here would change every other page.
+// This route only forwards there.
+@Component({
+  selector: 'app-genui-components-demo',
+  template: `<p class="p-4">This demo runs in <code>frontend-genui/</code> (:4361).</p>`,
+})
+class GenUiComponentsDemo {
+  constructor() {
+    if (typeof window !== 'undefined') window.location.replace('http://localhost:4361/');
+  }
+}
+
 /** Doc route path → the host its `/demo` route mounts. */
 export const DEMOS: Record<string, Type<unknown>> = {
   '/quickstart': QuickstartDemo,
@@ -290,6 +303,7 @@ export const DEMOS: Record<string, Type<unknown>> = {
   '/headless-threads': HeadlessThreadsDemo,
   '/generative-ui/tool-based': ComponentsAsToolsDemo,
   '/generative-ui/tool-rendering': ToolRenderingDemo,
+  '/generative-ui/components': GenUiComponentsDemo, // ADDED (2026-12-08)
   '/shared-state': SharedStateDemo,
   '/shared-state/agent-readonly': AgentReadonlyDemo,
   '/human-in-the-loop': HitlDemo,
